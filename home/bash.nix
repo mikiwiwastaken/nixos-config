@@ -29,14 +29,15 @@
       "..." = "cd ../..";
       "...." = "cd ../../..";
 
-      ls = "ls --color=auto --group-directories-first";
-      ll = "ls -la --color=auto --group-directories-first";
-      la = "ls -a --color=auto --group-directories-first";
-      lh = "ls -lh --color=auto --group-directories-first";
-      ld = "ls -d */ --color=auto";
-      lt = "ls -lt --color=auto --group-directories-first";
-      lk = "ls -lS --color=auto --group-directories-first";
-      grep = "grep --color=auto";
+      ls = "eza --icons auto --group-directories-first";
+      ll = "eza -la --icons auto --group-directories-first --git";
+      la = "eza -a --icons auto --group-directories-first";
+      lh = "eza -l --icons auto --group-directories-first";
+      ld = "eza -D --icons auto";
+      lt = "eza -l -s modified --icons auto";
+      lk = "eza -l -s size --icons auto";
+      tree = "eza --tree --icons auto";
+      cat = "bat";
 
       gs = "git status --short --branch";
       ga = "git add";

@@ -10,7 +10,7 @@
     ./yazi.nix
     ./btop.nix
     ./rmpc.nix
-    ./search.nix
+    ./cli.nix
   ];
 
   home = {

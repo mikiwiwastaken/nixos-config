@@ -1,12 +1,12 @@
 { pkgs, ... }:
 {
   imports = [
+    ./firefox.nix
     ./viewers.nix
     ./recorder.nix
   ];
 
   home.packages = with pkgs; [
-    firefox
     wl-clipboard
     swaybg
     libnotify
@@ -90,9 +90,15 @@
   programs.alacritty = {
     enable = true;
     theme = "tokyo_night";
-    settings.font = {
-      normal.family = "JetBrainsMono Nerd Font";
-      size = 11;
+    settings = {
+      window.padding = {
+        x = 4;
+        y = 4;
+      };
+      font = {
+        normal.family = "JetBrainsMono Nerd Font";
+        size = 11;
+      };
     };
   };
 

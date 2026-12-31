@@ -9,6 +9,7 @@ A NixOS and Home Manager configuration using flakes (NixOS 26.11), with a niri d
 ├── flake.nix
 ├── hosts/
 │   ├── common/            # base system shared by every host
+│   ├── laptop/
 │   ├── desktop/
 │   ├── nvidia/            # machine with an NVIDIA GPU
 │   └── vm/
@@ -17,10 +18,12 @@ A NixOS and Home Manager configuration using flakes (NixOS 26.11), with a niri d
 │   └── nvidia.nix
 └── home/
     ├── default.nix        # portable core, used by every target
-    ├── bash.nix  vim.nix  yazi.nix  btop.nix  rmpc.nix  search.nix
+    ├── bash.nix  vim.nix  yazi.nix  btop.nix  rmpc.nix
+    ├── cli.nix
     ├── desktop.nix        # waybar, mako, fuzzel, alacritty, theming
     ├── viewers.nix        # imv, zathura, mpv
     ├── recorder.nix       # screenrec script
+    ├── firefox.nix        # browser, extensions, theme
     └── niri/              # config.kdl, wallpaper.png
 ```
 
@@ -30,7 +33,7 @@ A host gets a GUI by importing `modules/nixos/desktop.nix`. Without it, the host
 
 ```bash
 nix-shell -p git
-git clone https://github.com/mikiwiwastaken/nixos-config && cd nixos-config
+git clone https://github.com/mikiwiwastaken/nixos-config.git && cd nixos-config
 
 # Always generate this on the target machine
 nixos-generate-config --show-hardware-config > hosts/<host>/hardware-configuration.nix
@@ -71,3 +74,10 @@ nix run home-manager/release-26.11 -- switch --flake .#<username>@x86_64-linux
 
 1. Add an entry to `hosts` in `flake.nix`.
 2. Create `hosts/<name>/default.nix` and generate its hardware configuration.
+
+## Keybindings
+
+| Keys         | Action   |
+| ------------ | -------- |
+| `Mod+Return` | Terminal |
+| `Mod+D`      | Launcher |

@@ -8,6 +8,16 @@ let
   };
 in
 {
+  # Preview helpers. Without terminal image support, yazi renders
+  # the thumbnails through chafa.
+  home.packages = with pkgs; [
+    chafa
+    ffmpeg
+    _7zz
+    poppler-utils
+    resvg
+  ];
+
   programs.yazi = {
     enable = true;
 
