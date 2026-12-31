@@ -205,8 +205,8 @@ binds {
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
-    Mod+Alt+R       { spawn "screenrec"; }
-    Mod+Alt+Shift+R { spawn "screenrec" "region"; }
+    Mod+Alt+R       hotkey-overlay-title="Toggle Screen Recording" { spawn "screenrec"; }
+    Mod+Alt+Shift+R hotkey-overlay-title="Toggle Region Recording" { spawn "screenrec" "region"; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 

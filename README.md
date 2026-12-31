@@ -77,7 +77,27 @@ nix run home-manager/release-26.11 -- switch --flake .#<username>@x86_64-linux
 
 ## Keybindings
 
-| Keys         | Action   |
-| ------------ | -------- |
-| `Mod+Return` | Terminal |
-| `Mod+D`      | Launcher |
+`Mod` is the Super key. Press `Mod+Shift+/` to show this list on screen.
+
+| Keys                                    | Action                                   |
+| --------------------------------------- | ---------------------------------------- |
+| `Mod+Enter`                             | Terminal (Alacritty)                     |
+| `Mod+D`                                 | Launcher (fuzzel)                        |
+| `Mod+Q`                                 | Close window                             |
+| `Mod+Left` / `Mod+Right`                | Focus column left or right               |
+| `Mod+Ctrl+Left` / `Mod+Ctrl+Right`      | Move column left or right                |
+| `Mod+PageUp` / `Mod+PageDown`           | Switch workspace up or down              |
+| `Mod+Ctrl+PageUp` / `Mod+Ctrl+PageDown` | Move column to workspace up or down      |
+| `Mod+R`                                 | Cycle preset column widths               |
+| `Mod+F`                                 | Maximize column                          |
+| `Mod+[` / `Mod+]`                       | Consume or expel window left or right    |
+| `Mod+Space`                             | Toggle window floating                   |
+| `Mod+Shift+Space`                       | Switch focus between floating and tiling |
+| `Mod+O`                                 | Overview                                 |
+| `PrtSc`                                 | Screenshot                               |
+| `Mod+V`                                 | Clipboard history                        |
+| `Mod+Shift+E`                           | Power menu                               |
+| `Mod+Alt+L`                             | Lock screen                              |
+| `Mod+Alt+R`                             | Start or stop screen recording           |
+| `Mod+Shift+Alt+R`                       | Start or stop region recording           |
+| `Ctrl+Alt+Delete`                       | Exit niri                                |
