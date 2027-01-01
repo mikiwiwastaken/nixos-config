@@ -122,12 +122,26 @@
         border: 1px solid #7aa2f7;
         border-radius: 4px;
       }
+      window#osd {
+        padding: 0;
+        min-height: 0;
+      }
       window#osd #container {
-        margin: 10px 16px;
+        margin: 6px 10px;
+        min-height: 0;
       }
       window#osd image,
       window#osd label {
         color: #c0caf5;
+        font-size: 11px;
+      }
+      window#osd image {
+        -gtk-icon-size: 16px;
+        min-width: 16px;
+        min-height: 16px;
+      }
+      window#osd progressbar {
+        min-width: 140px;
       }
       window#osd progressbar,
       window#osd trough,
@@ -144,7 +158,6 @@
       }
     '';
   };
-
 
   programs.swaylock = {
     enable = true;
