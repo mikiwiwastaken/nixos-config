@@ -70,6 +70,7 @@ in
       set undodir=~/.vim/undo//
       call mkdir(expand('~/.vim/undo'), 'p', 0700)
       set mouse=
+      set clipboard=unnamedplus
 
       " Restore cursor position
       autocmd BufReadPost *
