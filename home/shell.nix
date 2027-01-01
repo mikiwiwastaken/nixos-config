@@ -17,7 +17,7 @@
     syntaxHighlighting.enable = true;
 
     # Blank line before every prompt except the first one
-    initExtra = ''
+    initContent = ''
       precmd() {
         precmd() {
           echo
