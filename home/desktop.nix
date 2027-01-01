@@ -10,43 +10,18 @@
     wl-clipboard
     swaybg
     libnotify
-    brightnessctl
 
     (writeShellApplication {
       name = "osd";
-      runtimeInputs = [
-        libnotify
-        wireplumber
-        brightnessctl
-        gawk
-      ];
+      runtimeInputs = [ swayosd ];
       text = ''
-        show() {
-          # Same sync tag replaces the previous popup instead of stacking
-          notify-send -a osd -e \
-            -h string:x-canonical-private-synchronous:osd \
-            -h "int:value:$2" "$1 $2%"
-        }
-
         case "$1" in
-          up) wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
-          down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
-          mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
-          light-up) brightnessctl --class=backlight set 5%+ ;;
-          light-down) brightnessctl --class=backlight set 5%- ;;
+          up) swayosd-client --output-volume raise --max-volume 100 ;;
+          down) swayosd-client --output-volume lower ;;
+          mute) swayosd-client --output-volume mute-toggle ;;
+          light-up) swayosd-client --brightness raise ;;
+          light-down) swayosd-client --brightness lower ;;
           *) echo "usage: osd up|down|mute|light-up|light-down" >&2; exit 1 ;;
-        esac
-
-        case "$1" in
-          light-*)
-            show Brightness "$(brightnessctl --class=backlight -m | awk -F, '{print $4 + 0}')"
-            ;;
-          *)
-            status=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
-            label=Volume
-            [[ $status == *MUTED* ]] && label=Muted
-            show "$label" "$(awk '{printf "%.0f", $2 * 100}' <<< "$status")"
-            ;;
         esac
       '';
     })
@@ -99,6 +74,7 @@
         normal.family = "JetBrainsMono Nerd Font";
         size = 11;
       };
+      terminal.shell = "${pkgs.zsh}/bin/zsh";
     };
   };
 
@@ -136,6 +112,39 @@
   };
 
   services.cliphist.enable = true;
+
+  services.swayosd = {
+    enable = true;
+    topMargin = 0.9;
+    stylePath = pkgs.writeText "swayosd.css" ''
+      window#osd {
+        background: #1a1b26;
+        border: 1px solid #7aa2f7;
+        border-radius: 4px;
+      }
+      window#osd #container {
+        margin: 10px 16px;
+      }
+      window#osd image,
+      window#osd label {
+        color: #c0caf5;
+      }
+      window#osd progressbar,
+      window#osd trough,
+      window#osd progress {
+        min-height: 4px;
+        border: none;
+        border-radius: 2px;
+      }
+      window#osd trough {
+        background: #24283b;
+      }
+      window#osd progress {
+        background: #7aa2f7;
+      }
+    '';
+  };
+
 
   programs.swaylock = {
     enable = true;
@@ -316,13 +325,6 @@
       "urgency=critical" = {
         border-color = "#f7768e";
         default-timeout = 0;
-      };
-      "app-name=osd" = {
-        anchor = "bottom-center";
-        layer = "overlay";
-        width = 240;
-        default-timeout = 1500;
-        history = 0;
       };
     };
   };

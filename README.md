@@ -18,7 +18,7 @@ A NixOS and Home Manager configuration using flakes (NixOS 26.11), with a niri d
 │   └── nvidia.nix
 └── home/
     ├── default.nix        # portable core, used by every target
-    ├── bash.nix  vim.nix  yazi.nix  btop.nix  rmpc.nix
+    ├── shell.nix  nvim.nix  yazi.nix  btop.nix  rmpc.nix
     ├── cli.nix
     ├── desktop.nix        # waybar, mako, fuzzel, alacritty, theming
     ├── viewers.nix        # imv, zathura, mpv

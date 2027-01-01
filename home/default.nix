@@ -5,8 +5,8 @@
 }:
 {
   imports = [
-    ./bash.nix
-    ./vim.nix
+    ./shell.nix
+    ./nvim.nix
     ./yazi.nix
     ./btop.nix
     ./rmpc.nix

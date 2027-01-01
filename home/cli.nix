@@ -32,7 +32,7 @@ in
 
   programs.zoxide.enable = true;
 
-  programs.bash.initExtra = ''
+  programs.zsh.initContent = ''
     export LS_COLORS="$(vivid generate tokyonight-night)"
   '';
 
@@ -56,7 +56,7 @@ in
   };
   programs.eza = {
     enable = true;
-    enableBashIntegration = false; # aliases are defined in bash.nix
+    enableZshIntegration = false;
   };
 
   # File names follow LS_COLORS, this colors the remaining columns

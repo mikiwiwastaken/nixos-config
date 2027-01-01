@@ -1,29 +1,33 @@
 { ... }:
 {
   home.sessionPath = [ "$HOME/.npm-global/bin" ];
-  home.sessionVariables.VISUAL = "vim";
+  home.sessionVariables.VISUAL = "nvim";
 
   programs.starship = {
     enable = true;
     settings.add_newline = false;
   };
 
-  programs.bash = {
+  programs.bash.enable = true;
+
+  programs.zsh = {
     enable = true;
+    defaultKeymap = "emacs";
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
 
     # Blank line before every prompt except the first one
     initExtra = ''
-      blank_line() {
-        blank_line() {
-          echo ""
+      precmd() {
+        precmd() {
+          echo
         }
       }
-      starship_precmd_user_func="blank_line"
     '';
 
     shellAliases = {
       # Reset the hook so the first prompt after clear has no blank line
-      clear = "blank_line() { blank_line() { echo; }; } && clear";
+      clear = "precmd() { precmd() { echo } } && clear";
 
       ".." = "cd ..";
       "..." = "cd ../..";

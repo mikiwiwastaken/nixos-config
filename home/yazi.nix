@@ -31,7 +31,7 @@ in
       opener = {
         edit = [
           {
-            run = "vim %s";
+            run = "nvim %s";
             block = true;
             for = "unix";
           }
