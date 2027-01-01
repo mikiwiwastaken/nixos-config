@@ -133,7 +133,7 @@
       window#osd image,
       window#osd label {
         color: #c0caf5;
-        font-size: 11px;
+        font-size: 8px;
       }
       window#osd image {
         -gtk-icon-size: 16px;
