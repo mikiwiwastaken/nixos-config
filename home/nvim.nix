@@ -36,6 +36,9 @@
     shellcheck
     gdtoolkit_4
     nixfmt
+
+    # gopls needs the toolchain, gofmt ships with it
+    go
   ];
 
   home.sessionVariables.EDITOR = "nvim";
